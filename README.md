@@ -1,92 +1,104 @@
-\# CreatorIQ – Creator Economy Analytics \& Revenue Intelligence
+# CreatorIQ - Creator Economy Analytics & Revenue Intelligence
 
 
 
-CreatorIQ is a Python-based analytics platform designed to analyze creator performance, understand revenue trends, forecast future creator income, evaluate brand deal fairness, and measure influencer marketing campaign ROI.
+CreatorIQ is a Python and Streamlit-based portfolio project for exploring creator performance, revenue trends, influencer marketing campaigns, brand deal pricing, and revenue forecasting.
 
 
 
-The project demonstrates how data analytics can support better decision-making in the creator economy.
+The project currently uses synthetic demonstration data. Its outputs are intended to demonstrate analytical workflows and should not be interpreted as validated industry benchmarks.
 
 
 
-\## Key Features
+## Key Features
 
 
 
-\### 1. Creator Performance Analytics
+### 1. Creator Performance Analytics
 
-\- Analyze 500 synthetic creator profiles.
+- Analyze 500 synthetic creator profiles.
 
-\- Evaluate followers, views, likes, comments, and engagement rates.
+- Explore followers, views, likes, comments, and engagement.
 
-\- Compare creator performance across platforms and categories.
+- Compare creators across platforms and categories.
 
-\- Identify top-performing creators.
-
-
-
-\### 2. Campaign Analytics
-
-\- Analyze 1,000 synthetic marketing campaigns.
-
-\- Calculate campaign ROI and revenue-to-spend ratio.
-
-\- Compare campaign profitability by category.
-
-\- Identify profitable and loss-making campaigns.
+- Identify top-performing creators using available metrics.
 
 
 
-\### 3. Revenue Forecasting
+### 2. Campaign Analytics
 
-\- Analyze historical creator revenue.
+- Analyze 1,000 synthetic marketing campaigns.
 
-\- Generate illustrative three-month revenue forecasts.
+- Calculate attributed revenue-to-budget ratios and ROI.
 
-\- Compare forecasted revenue across creators.
+- Compare campaign results by category.
 
-\- Visualize monthly revenue trends.
-
-
-
-\### 4. Brand Deal Fairness Scoring
-
-\- Estimate a fair brand deal price using creator metrics.
-
-\- Consider followers, average views, engagement, and category.
-
-\- Compare offered prices with estimated prices.
-
-\- Classify offers relative to the model's market estimate.
+- Summarize profitable and loss-making simulated campaigns.
 
 
 
-\## Technology Stack
+**Important:** The current campaign ROI results are driven by synthetic data-generation assumptions, including randomly generated CTR, conversion rates, and average order values. The reported average ROI of -30.80% is a simulation output, not evidence of actual campaign performance or a real-world marketing insight.
 
 
 
-\- Python
+### 3. Revenue Forecasting
 
-\- Pandas
+- Analyze historical synthetic creator revenue.
 
-\- NumPy
+- Generate illustrative three-month creator revenue forecasts.
 
-\- Matplotlib
+- Compare forecasts across creators.
 
-\- Seaborn
-
-\- Plotly
-
-\- Streamlit
-
-\- Scikit-learn
-
-\- Pytest
+- Visualize forecasted monthly revenue trends.
 
 
 
-\## Project Structure
+The current forecasting approach uses recent revenue averages and a simple trend adjustment. It has not yet been validated against real creator earnings.
+
+
+
+### 4. Brand Deal Fairness Prototype
+
+- Estimate an indicative deal price using creator metrics.
+
+- Compare an offered price with the prototype estimate.
+
+- Display an indicative pricing classification.
+
+
+
+The current pricing logic is experimental. Its synthetic deal-price inputs are not validated market data, so estimates must not be treated as reliable market rates.
+
+
+
+## Technology Stack
+
+
+
+- Python
+
+- Pandas
+
+- NumPy
+
+- Matplotlib
+
+- Seaborn
+
+- Plotly
+
+- Streamlit
+
+- Scikit-learn
+
+- Pytest
+
+- SQLite / SQLAlchemy
+
+
+
+## Project Structure
 
 
 
@@ -94,55 +106,35 @@ The project demonstrates how data analytics can support better decision-making i
 
 CreatorIQ/
 
-│
-
 ├── app/
 
 │   ├── Home.py
 
 │   └── pages/
 
-│
-
 ├── data/
 
 │   ├── raw/
 
-│   └── processed/
+│   ├── processed/
 
-│
+│   └── external/
+
+├── notebooks/
+
+├── sql/
 
 ├── src/
 
-│   ├── config.py
-
-│   ├── data\_generator.py
-
-│   ├── data\_cleaning.py
-
-│   ├── data\_loader.py
-
-│   ├── data\_analysis.py
-
-│   ├── revenue\_analysis.py
-
-│   ├── revenue\_forecast.py
-
-│   ├── deal\_fairness.py
-
-│   └── campaign\_analysis.py
-
-│
-
 ├── tests/
-
-│   └── test\_revenue\_forecast.py
-
-│
 
 ├── models/
 
 ├── reports/
+
+│   └── screenshots/
+
+├── docs/
 
 ├── requirements.txt
 
@@ -152,11 +144,11 @@ CreatorIQ/
 
 
 
-\## Installation and Setup
+## Installation
 
 
 
-\### 1. Clone the repository
+### 1. Clone the repository
 
 
 
@@ -170,19 +162,7 @@ cd CreatorIQ
 
 
 
-\### 2. Create a virtual environment
-
-
-
-```bash
-
-python -m venv .venv
-
-```
-
-
-
-\### 3. Activate the environment
+### 2. Create and activate a virtual environment
 
 
 
@@ -192,13 +172,15 @@ Windows:
 
 ```bash
 
-.venv\\Scripts\\activate
+python -m venv .venv
+
+.venv\Scripts\activate
 
 ```
 
 
 
-\### 4. Install dependencies
+### 3. Install dependencies
 
 
 
@@ -210,27 +192,23 @@ pip install -r requirements.txt
 
 
 
-\### 5. Generate sample datasets
+## Run the Project
+
+
+
+### Generate synthetic datasets
 
 
 
 ```bash
 
-python -m src.data\_generator
+python -m src.data_generator
 
 ```
 
 
 
-\### 6. Run the data pipeline
-
-
-
-Run the project's data cleaning and analytics modules to generate the processed datasets required by the dashboard.
-
-
-
-\### 7. Launch the dashboard
+### Launch the Streamlit dashboard
 
 
 
@@ -242,11 +220,11 @@ streamlit run app/Home.py
 
 
 
-\## Testing
+The dashboard expects the required processed datasets to have been generated. Run the relevant data-cleaning and analytics modules before launching it if those files are missing.
 
 
 
-Run automated tests:
+## Run Automated Tests
 
 
 
@@ -258,11 +236,33 @@ python -m pytest -v
 
 
 
-Current test status: \*\*7 tests passed.\*\*
+At the current development checkpoint, all 7 automated tests pass:
+
+- 3 data-cleaning tests
+
+- 4 revenue-forecasting tests
 
 
 
-\## Sample Project Results
+## Current Synthetic Demonstration Dataset
+
+
+
+| Dataset | Records |
+
+|---|---:|
+
+| Creator profiles | 500 |
+
+| Creator analytics | 6,000 |
+
+| Campaigns | 1,000 |
+
+| Revenue forecast records | 1,500 |
+
+
+
+### Example simulation outputs
 
 
 
@@ -270,61 +270,61 @@ Current test status: \*\*7 tests passed.\*\*
 
 |---|---:|
 
-| Synthetic creators | 500 |
+| Average simulated campaign ROI | -30.80% |
 
-| Creator analytics records | 6,000 |
+| Simulated profitable campaigns | 210 |
 
-| Synthetic campaigns | 1,000 |
-
-| Forecast records | 1,500 |
-
-| Average campaign ROI | -30.80% |
-
-| Profitable campaigns | 210 |
-
-| Loss-making campaigns | 790 |
+| Simulated loss-making campaigns | 790 |
 
 
 
-\## Important Notes and Limitations
+These figures describe the current generated dataset and its assumptions. They are not real-world campaign benchmarks.
 
 
 
-\- The project currently uses synthetic demonstration data.
-
-\- Revenue forecasts are illustrative baseline estimates, not guaranteed earnings.
-
-\- Brand deal fairness scores are prototype estimates and are not validated market prices.
-
-\- Campaign ROI is calculated using attributed revenue and campaign budget. It does not include all operating costs, fees, or product costs.
-
-\- Results should not be interpreted as actual market benchmarks.
+## Limitations
 
 
 
-\## Future Improvements
+- Current datasets are synthetic, not connected to real social media accounts.
+
+- Forecasts are baseline estimates, not validated predictions or guaranteed earnings.
+
+- Brand deal pricing is an experimental prototype, not a verified market valuation.
+
+- Campaign ROI uses attributed revenue and campaign budget; it excludes additional costs such as product costs, agency fees, and other operating expenses.
+
+- Synthetic data patterns may not represent real creator or campaign behaviour.
 
 
 
-\- Integrate authorized social media platform APIs.
-
-\- Add creator CSV uploads.
-
-\- Develop machine learning-based revenue forecasting.
-
-\- Improve brand deal pricing with real market data.
-
-\- Add campaign performance prediction.
-
-\- Deploy the dashboard online.
+## Planned Improvements
 
 
 
-\## Author
+1\. Develop an interactive brand deal pricing calculator.
+
+2\. Improve pricing estimates using views, niche CPM, deliverable type, and price ranges.
+
+3\. Add forecast uncertainty ranges and historical backtesting.
+
+4\. Analyze authorized real creator-channel CSV data.
+
+5\. Develop a Total Audience Value (TAV) analysis notebook.
+
+6\. Add SQL-based analytical reports.
+
+7\. Explore sentiment and audience-retention analysis.
+
+8\. Deploy the dashboard online.
 
 
 
-\*\*Saloni Khivansara\*\*
+## Author
+
+
+
+**Saloni Khivansara**
 
 
 
@@ -332,9 +332,9 @@ GitHub: https://github.com/Salonikhivansara
 
 
 
-\---
+---
 
 
 
-\*CreatorIQ – Turning creator economy data into actionable insights.\*
+CreatorIQ - Turning creator economy data into actionable insights.
 
