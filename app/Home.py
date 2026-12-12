@@ -128,8 +128,8 @@ if page == "Overview":
 
     with col3:
         st.metric(
-            "Average Monthly Income",
-            f"₹{creators['monthly_income'].mean():,.0f}"
+            "Average Monthly Revenue per Creator",
+            f"₹{(creators['total_revenue'].sum() / 12 / len(creators)):,.0f}"
         )
 
     with col4:
@@ -178,15 +178,28 @@ elif page == "Creator Performance":
     st.header("Creator Performance Analysis")
 
     st.write(
-        "Top 10 creators ranked by monthly income."
+        "Top 10 creators ranked by total revenue across 12 months."
     )
 
     top_creators = creators.sort_values(
-        "monthly_income",
+        "total_revenue",
         ascending=False
     ).head(10)
 
-    st.table(top_creators)
+    st.table(
+        top_creators[
+            [
+                "creator_id",
+                "platform",
+                "category",
+                "followers",
+                "total_views",
+                "total_revenue",
+                "average_engagement",
+                "revenue_rank"
+            ]
+        ]
+    )
 
     st.divider()
 
@@ -249,7 +262,6 @@ elif page == "Campaign Analytics":
         ).head(20)
     )
 
-
 # --------------------------------------------------
 # REVENUE FORECAST
 # --------------------------------------------------
@@ -305,36 +317,186 @@ elif page == "Revenue Forecast":
 # BRAND DEAL FAIRNESS
 # --------------------------------------------------
 
+
 elif page == "Brand Deal Fairness":
 
-    st.header("Brand Deal Fairness Analysis")
-
-    st.table(fairness)
-
-    st.divider()
-
-    st.metric(
-        "Estimated Fair Deal Price",
-        f"₹{fairness['estimated_fair_price'].iloc[0]:,.2f}"
-    )
-
-    st.metric(
-        "Brand Offer Difference",
-        f"{fairness['difference_percent'].iloc[0]:.2f}%"
-    )
+    st.header("Interactive Brand Deal Fairness Calculator")
 
     st.write(
-        "Fairness Status:",
-        fairness["fairness_status"].iloc[0]
+        "Estimate a creator's illustrative brand deal price "
+        "using average views, category CPM and content deliverables."
+    )
+
+    st.info(
+        "The CPM values and deliverable multipliers below are "
+        "demonstration assumptions, not verified market benchmarks."
     )
 
     st.divider()
 
-    st.info(
-        "A positive difference means the brand offer is "
-        "above the model's estimated fair price. "
-        "This is a synthetic prototype estimate, "
-        "not a verified market benchmark."
+    st.subheader("Creator Information")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        followers = st.number_input(
+            "Creator Followers",
+            min_value=1,
+            value=100000,
+            step=1000
+        )
+
+        average_views = st.number_input(
+            "Average Views per Content",
+            min_value=1,
+            value=40000,
+            step=1000
+        )
+
+    with col2:
+        engagement_rate = st.number_input(
+            "Engagement Rate (%)",
+            min_value=0.0,
+            max_value=100.0,
+            value=8.5,
+            step=0.1
+        )
+
+        category = st.selectbox(
+            "Content Category",
+            [
+                "Beauty",
+                "Fashion",
+                "Fitness",
+                "Food",
+                "Technology",
+                "Travel"
+            ]
+        )
+
+    st.divider()
+
+    st.subheader("Brand Deal Information")
+
+    deliverable = st.selectbox(
+        "Content Deliverable",
+        [
+            "Instagram Reel",
+            "Instagram Story",
+            "Reel + 3 Stories",
+            "YouTube Integration",
+            "Dedicated YouTube Video"
+        ]
+    )
+
+    offer_price = st.number_input(
+        "Brand Offer (₹)",
+        min_value=0,
+        value=25000,
+        step=1000
+    )
+
+    # Demonstration CPM assumptions (₹ per 1,000 views)
+    category_cpm = {
+        "Beauty": 500,
+        "Fashion": 450,
+        "Fitness": 400,
+        "Food": 350,
+        "Technology": 700,
+        "Travel": 450
+    }
+
+    # Demonstration deliverable multipliers
+    deliverable_multiplier = {
+        "Instagram Reel": 1.5,
+        "Instagram Story": 0.5,
+        "Reel + 3 Stories": 2.0,
+        "YouTube Integration": 2.5,
+        "Dedicated YouTube Video": 4.0
+    }
+
+    cpm = category_cpm[category]
+    multiplier = deliverable_multiplier[deliverable]
+
+    base_price = (
+        average_views / 1000
+        * cpm
+        * multiplier
+    )
+
+    lower_price = base_price * 0.80
+    upper_price = base_price * 1.20
+
+    difference_percent = (
+        (offer_price - base_price) / base_price
+    ) * 100
+
+    if offer_price > upper_price:
+        fairness_status = "Above Estimated Range"
+
+    elif offer_price < lower_price:
+        fairness_status = "Below Estimated Range"
+
+    else:
+        fairness_status = "Within Estimated Range"
+
+    st.divider()
+
+    st.subheader("Creator Profile Summary")
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Followers", f"{followers:,}")
+    col2.metric("Average Views", f"{average_views:,}")
+    col3.metric("Engagement Rate", f"{engagement_rate:.2f}%")
+
+    st.divider()
+
+    st.subheader("Estimated Brand Deal Value")
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric(
+        "Lower Estimate",
+        f"₹{lower_price:,.0f}"
+    )
+
+    col2.metric(
+        "Base Estimate",
+        f"₹{base_price:,.0f}"
+    )
+
+    col3.metric(
+        "Upper Estimate",
+        f"₹{upper_price:,.0f}"
+    )
+
+    st.metric(
+        "Brand Offer",
+        f"₹{offer_price:,.0f}"
+    )
+
+    st.metric(
+        "Offer Difference from Base Estimate",
+        f"{difference_percent:+.2f}%"
+    )
+
+    st.subheader("Fairness Assessment")
+
+    st.write(f"**Status:** {fairness_status}")
+
+    st.divider()
+
+    st.subheader("Calculation Assumptions")
+
+    st.write(f"Category CPM: ₹{cpm:,.0f}")
+    st.write(f"Deliverable Multiplier: {multiplier}x")
+
+    st.caption(
+        "Engagement rate and follower count are displayed as "
+        "creator context but are not directly used in this "
+        "prototype pricing formula. The price range is illustrative. "
+        "Actual rates should be calibrated using authorized real deal data."
     )
 
 # --------------------------------------------------
