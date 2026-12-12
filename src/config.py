@@ -19,6 +19,3 @@ DATABASE_PATH = BASE_DIR / "creatoriQ.db"
 # Project information
 PROJECT_NAME = "CreatorIQ"
 PROJECT_VERSION = "1.0.0"
-
-print(f"Project: {PROJECT_NAME}")
-print(f"Project Directory: {BASE_DIR}")
